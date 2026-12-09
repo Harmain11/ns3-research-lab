@@ -1,0 +1,28 @@
+name: Reproduction or counterexample
+description: Report an experimentally reproducible result, failure, or mathematical concern.
+title: "[Reproduction] "
+body:
+  - type: input
+    id: commit
+    attributes:
+      label: Commit SHA and environment
+      description: Include browser or Node.js version.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Seed and complete experiment settings
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public-safe exported trace or mathematical argument
+      description: Do not include credentials, private research archives, or personal data.
