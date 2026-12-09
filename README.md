@@ -1,44 +1,56 @@
 # NS³ Research Lab
 
 **Neural symmetry as a physical coding resource**  
-Research lead: Harmain Dastgir · Frozen research baseline: NN27-C (9 December 2026)
+Harmain Dastgir · Research software v0.2.0 · Frozen research baseline NN27-C
 
-An interactive, standalone neural self-healing demonstration. No installation, Python, GPU, paid API, server or account required to run the page.
+[Interactive laboratory](https://harmain11.github.io/ns3-research-lab/) · [Advanced workbench](https://harmain11.github.io/ns3-research-lab/workbench.html) · [Method](docs/METHOD.md) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Citation](CITATION.cff)
 
-## Try the experiment
+## Abstract
 
-Open the GitHub Pages site once Pages is enabled, or download [index.html](index.html) and open it in your browser.
+This repository provides small, executable demonstrations of neural symmetry coding: use function-preserving parameter transformations to satisfy physical error-correction constraints, then verify recovery under a defined fault contract. The advanced workbench also tests joint protection of quantized weights, momentum and an optimizer counter. The demonstrations run locally in the browser, without remote compute, paid APIs or Python. They are not the original pretrained experiments or evidence of independently established novelty.
 
-1. Generate a reproducible small neural model using a seed.
-2. Encode it using function-preserving hidden-unit sign transformations.
-3. Select a physical word and XOR a nonzero mask.
-4. Decode and compare the recovered words and model output.
-5. Try two distinct word errors as a negative control.
-6. Export the experiment as JSON, or run the exhaustive single-error test and sampled controls.
+## Experiments
 
-## What actually runs
+| Experiment | Configuration | Intended use |
+|---|---|---|
+| Guided self-healing | 120 words, 3 checks, 24 sign dimensions | Inspect weights, select a physical bit mask, decode and export |
+| Matched fault study | 120 or 240 words; 3 or 5 checks | Repeat seeded trials against matched external parity |
+| Correction-boundary sweep | 0–6 corrupted words | Inspect successes, rejections and miscorrections |
+| Protected learning | 242 joint numerical words; quantized momentum | Compare ordinary and protected canonical optimization state |
 
-The live model has four inputs, 24 tanh hidden units and one scalar output, represented by 120 sign-magnitude byte words. Three weighted Vandermonde checks over GF(256) provide 24 syndrome bits. Public multipliers prescribe independent syndrome directions for all 24 hidden-unit sign actions.
+The 3-check code corrects one arbitrary word and rejects exactly two; the 5-check code corrects two and rejects exactly three. Beyond those contracts, failures and undetected corruption are possible. The decoder does not access the healthy reference; the reference is retained for evaluation. Public coefficients and working memory are required. The external parity comparison is algebraically matched, not a published-method performance benchmark.
 
-The bounded-distance decoder corrects any one corrupted word and rejects exactly two corrupted words. It receives the current words and public coding layout only. Healthy weights are retained for evaluation and explicit test-fixture reset, not as decoder input. Three or more errors can be undetected or miscorrected. No added persistent per-model parity bytes; public coding coefficients and working memory are still required.
+## Reproduction
 
-### Pre-publication arithmetic engine tests
+Open the live workbench, specify the seed and configuration, run the experiment, and export JSON or CSV. For programmatic reproduction from a checkout:
 
-| Test (seed 123) | Result |
-|---|---:|
-| Independent syndrome directions | 24/24 |
-| All single-word location/mask pairs | 30,600/30,600 |
-| Sampled two-word rejection | 500/500 |
-| Output-preservation probes | 64/64 |
+    node tests/qualification.cjs
 
-These are computational engine tests, not independent reproduction or a full browser UI test. The included test button reruns the calculations in the visitor's browser.
+The qualification protocol consists of 4,000 fault trials across eight configurations and 600 paired learning updates across twelve seed/domain combinations. Pre-commit engine execution passed the defined correction and rejection gates; all 600 updates matched canonical states and evaluated losses in that runtime. Higher-budget results are observational only. Browser GUI verification is separate from these engine tests.
 
-## Research scope
+## Repository structure
 
-This small educational implementation is separate from the frozen pretrained experiments. The page distinguishes recorded historical results from live results. It does not run a pretrained transformer, protected optimizer training or arbitrary-architecture compilation. No world-first claim, production fault-tolerance guarantee or independent scientific qualification is asserted. The original NN27 research freeze is not modified.
+| Path | Purpose |
+|---|---|
+| [index.html](index.html) | Overview, guided experiment and historical result summary |
+| [workbench.html](workbench.html) | Configurable fault trials and protected learning |
+| [src/lab.js](src/lab.js) | Standalone finite-field and numerical learning implementation |
+| [tests/qualification.cjs](tests/qualification.cjs) | Dependency-free qualification script |
+| [docs/METHOD.md](docs/METHOD.md) | Algorithm, assumptions and limitations |
+| [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | Experimental protocol and counterexample reporting |
+| [CITATION.cff](CITATION.cff) | Software citation metadata |
+| [CHANGELOG.md](CHANGELOG.md) | Public demonstrator version history |
+
+## Research status and data availability
+
+The public page summarizes selected previously recorded results from NN23–NN27 and labels them as historical, internally qualified evidence. The original raw data, unpublished proofs, model checkpoints and frozen research archives are not included here; they remain in a separate private research archive. The public demonstration is independently rerunnable, but it does not reproduce the entire pretrained program. Full external novelty review, independent reproduction and competitive qualification are pending.
+
+## Citation and scientific feedback
+
+Use the [citation metadata](CITATION.cff) and record the exact commit used. No DOI or formal peer-reviewed publication is claimed for this software. Submit a [reproduction issue](https://github.com/Harmain11/ns3-research-lab/issues/new/choose) with a seed, configuration, observed result and public-safe trace. Counterexamples and negative results are welcome.
+
+**Keywords:** neural-network symmetry · error-correcting codes · neural self-healing · fault tolerance · finite fields · protected optimization · machine learning · reproducible research.
 
 ## Hosting
 
-GitHub Pages, static HTML only. In repository Settings → Pages, select Deploy from a branch, main, / (root). No Vercel or external scripts. The intended Pages URL is https://harmain11.github.io/ns3-research-lab/; availability must be verified after activation.
-
-Original private research archives and unpublished source evidence are deliberately not included in this public demo repository.
+Static GitHub Pages; no external backend or tracking. To run locally, retain the repository layout and open index.html or serve the directory using a static server. No license grant is implied by public visibility; reuse terms have not yet been selected by the research lead.
