@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this browser demonstration, please cite this repository and the exact commit used."
+title: "NS³ Research Lab: Interactive Neural Symmetry Coding and Protected Learning"
+type: software
+authors:
+  - family-names: Dastgir
+    given-names: Harmain
+version: "0.2.0"
+repository-code: "https://github.com/Harmain11/ns3-research-lab"
+url: "https://harmain11.github.io/ns3-research-lab/"
+keywords:
+  - neural-network-symmetry
+  - error-correction
+  - fault-tolerance
+  - finite-fields
+  - protected-learning
+  - reproducibility
+abstract: "A browser-based experimental interface for small neural symmetry coding and protected numerical learning demonstrations, distinct from the frozen pretrained research archive."
