@@ -5,6 +5,8 @@ Harmain Dastgir · Research software v0.2.0 · Frozen research baseline NN27-C
 
 [Interactive laboratory](https://harmain11.github.io/ns3-research-lab/) · [Advanced workbench](https://harmain11.github.io/ns3-research-lab/workbench.html) · [Method](docs/METHOD.md) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Citation](CITATION.cff)
 
+Explore the [live fault-sweep chart](https://harmain11.github.io/ns3-research-lab/#explore): select a seed and compare recovery, rejection and other outcomes across increasing numbers of corrupted words. Each plot is computed in your browser from the demonstrator; it is not a pretrained-model benchmark.
+
 ## Abstract
 
 This repository provides small, executable demonstrations of neural symmetry coding: use function-preserving parameter transformations to satisfy physical error-correction constraints, then verify recovery under a defined fault contract. The advanced workbench also tests joint protection of quantized weights, momentum and an optimizer counter. The demonstrations run locally in the browser, without remote compute, paid APIs or Python. They are not the original pretrained experiments or evidence of independently established novelty.
@@ -14,6 +16,7 @@ This repository provides small, executable demonstrations of neural symmetry cod
 | Experiment | Configuration | Intended use |
 |---|---|---|
 | Guided self-healing | 120 words, 3 checks, 24 sign dimensions | Inspect weights, select a physical bit mask, decode and export |
+| Interactive fault sweep | 80 seeded patterns per fault count | Visualize recovery and rejection across 0–4 corrupted words |
 | Matched fault study | 120 or 240 words; 3 or 5 checks | Repeat seeded trials against matched external parity |
 | Correction-boundary sweep | 0–6 corrupted words | Inspect successes, rejections and miscorrections |
 | Protected learning | 242 joint numerical words; quantized momentum | Compare ordinary and protected canonical optimization state |
@@ -25,6 +28,7 @@ The 3-check code corrects one arbitrary word and rejects exactly two; the 5-chec
 Open the live workbench, specify the seed and configuration, run the experiment, and export JSON or CSV. For programmatic reproduction from a checkout:
 
     node tests/qualification.cjs
+    node tests/sweep.cjs
 
 The qualification protocol consists of 4,000 fault trials across eight configurations and 600 paired learning updates across twelve seed/domain combinations. Pre-commit engine execution passed the defined correction and rejection gates; all 600 updates matched canonical states and evaluated losses in that runtime. Higher-budget results are observational only. Browser GUI verification is separate from these engine tests.
 
@@ -35,7 +39,9 @@ The qualification protocol consists of 4,000 fault trials across eight configura
 | [index.html](index.html) | Overview, guided experiment and historical result summary |
 | [workbench.html](workbench.html) | Configurable fault trials and protected learning |
 | [src/lab.js](src/lab.js) | Standalone finite-field and numerical learning implementation |
+| [src/fault-sweep.js](src/fault-sweep.js) | Seeded in-browser fault sweep and chart |
 | [tests/qualification.cjs](tests/qualification.cjs) | Dependency-free qualification script |
+| [tests/sweep.cjs](tests/sweep.cjs) | Fault-sweep contract and input checks |
 | [docs/METHOD.md](docs/METHOD.md) | Algorithm, assumptions and limitations |
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | Experimental protocol and counterexample reporting |
 | [CITATION.cff](CITATION.cff) | Software citation metadata |

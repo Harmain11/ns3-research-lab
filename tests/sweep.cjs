@@ -1,0 +1,23 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const html = fs.readFileSync('index.html', 'utf8');
+const start = html.indexOf('const E=(function engine(){');
+const end = html.indexOf('})();const $=', start);
+assert(start >= 0 && end > start);
+const engine = html.slice(start, end) + '})(); globalThis.testEngine = E;';
+const elements = {};
+function element() { return { value:'123', children:[], style:{}, append(...x){this.children.push(...x)}, replaceChildren(){this.children=[]}, addEventListener(_, f){this.action=f} }; }
+for (const id of ['run-sweep','sweep-results','sweep-summary','sweep-seed']) elements[id] = element();
+const context = { document:{ getElementById:id=>elements[id], createElement:()=>element() } };
+vm.createContext(context);
+vm.runInContext(engine, context);
+vm.runInContext(fs.readFileSync('src/fault-sweep.js','utf8'), context);
+assert.equal(elements['sweep-results'].children.length, 5);
+const rows=elements['sweep-results'].children;
+assert.equal(rows[1].children[2].textContent, '80 / 0 / 0');
+assert.equal(rows[2].children[2].textContent, '0 / 80 / 0');
+elements['sweep-seed'].value = '0';
+elements['run-sweep'].action();
+assert.match(elements['sweep-summary'].textContent, /Enter a seed/);
+console.log('Fault sweep: five rows, correction/rejection contract and input validation passed.');
