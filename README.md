@@ -7,6 +7,8 @@ Harmain Dastgir · Research software v0.2.0 · Frozen research baseline NN27-C
 
 Explore the [live fault-sweep chart](https://harmain11.github.io/ns3-research-lab/#explore): select a seed and compare recovery, rejection and other outcomes across increasing numbers of corrupted words. Each plot is computed in your browser from the demonstrator; it is not a pretrained-model benchmark.
 
+[Fusion Apex — industrial evaluation & benchmark explorer](https://harmain11.github.io/ns3-research-lab/apex.html) · Results-only summary of the frozen FA05 prototype; distinct from the executable toy-model laboratory.
+
 ## Abstract
 
 This repository provides small, executable demonstrations of neural symmetry coding: use function-preserving parameter transformations to satisfy physical error-correction constraints, then verify recovery under a defined fault contract. The advanced workbench also tests joint protection of quantized weights, momentum and an optimizer counter. The demonstrations run locally in the browser, without remote compute, paid APIs or Python. They are not the original pretrained experiments or evidence of independently established novelty.
